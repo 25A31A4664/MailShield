@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MailShield</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      width: 280px;
+      padding: 14px;
+      margin: 0;
+      color: #202124;
+    }
+    h2 {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+    }
+    .tagline {
+      font-size: 11px;
+      color: #5f6368;
+      margin-bottom: 12px;
+    }
+    .stats {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-card {
+      flex: 1;
+      background: #f1f3f4;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: #5f6368;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      margin: 12px 0 6px 0;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 10px;
+    }
+    #trusted-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 110px;
+      overflow-y: auto;
+      font-size: 12px;
+    }
+    #trusted-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 0;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #d93025;
+      cursor: pointer;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <h2>MailShield v2.0</h2>
+  <div class="tagline">100% Client-Side Gmail Phishing Guard</div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num" id="scanned-count">0</div>
+      <div class="stat-label">Scanned</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="flagged-count">0</div>
+      <div class="stat-label">Flagged</div>
+    </div>
+  </div>
+
+  <label>
+    <span>Enable Real-Time Scanning</span>
+    <input type="checkbox" id="toggle-enabled" />
+  </label>
+  <label>
+    <span>Highlight Risky Links</span>
+    <input type="checkbox" id="toggle-links" />
+  </label>
+
+  <div class="section-title">Trusted Domains</div>
+  <ul id="trusted-list"></ul>
+
+  <script src="popup.js"></script>
+</body>
+</html>

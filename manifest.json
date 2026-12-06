@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "MailShield",
+  "version": "4.0.0",
+  "description": "Privacy-first Gmail phishing guard with anti-obfuscation heuristics, active Click-Guard link protection, and optional local Ollama AI deep-scanning.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MailShield Dashboard"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+MailShield 🛡️
+
+MailShield is a lightweight Chrome extension I built to catch phishing emails, shady links, and social engineering scams right inside Gmail—without ever sending your emails to an external server.
+
+Everything runs locally in your browser. If you want an extra layer of AI analysis, you can optionally connect it to a local Ollama model running on your own machine.
+
+Why I Built This...
+Most email security tools either rely on basic spam filters that miss clever scams, or they upload your private inbox data to a third-party cloud API to scan it. I wanted something that sits quietly in Gmail, flags suspicious stuff in real time, and respects your privacy by keeping all data on your own laptop.
+
+What started as a simple heuristic prototype eventually grew into **v4.0**, with active link protection and local AI support.
+
+What It Does.?
+*Real-Time Gmail Banners: Whenever you open an email, MailShield scans the sender, subject, body, links, and attachments, then drops a clean color-coded banner (Low Risk, Suspicious, or High Risk) right at the top of the message.
+*Catches Trickery & Spoofing: Spots lookalike domains (like `paypa1.com` instead of `paypal.com`), Punycode traps, mismatched link text, and risky attachments (`.exe`, `.html`, `.iso`, etc.).
+*Defeats Text Obfuscation: Strips out hidden zero-width characters and normalizes leetspeak or lookalike letters (like `b4nk` or Cyrillic characters) that scammers use to sneak past normal filters.
+*Active Click-Guard: If an email has a flagged link, MailShield highlights it and blocks it from opening immediately. Clicking it brings up a quick warning popup showing the actual destination URL so you can decide whether to go back or proceed.
+*Optional Local AI Deep-Scan: Sometimes scammers don't use obvious keywords at all. Clicking Deep Scan (Local AI) sends the email text to your local Ollama (`llama3`) instance for a quick second opinion—still 100% offline.
+*Whitelist & Quick Reports: You can trust legitimate domains with one click (public domains like `@gmail.com`) are blocked from being whitelisted by mistake) or copy a clean JSON summary of the threat findings.
+
+How to Install.?
+Since this isn't on the Chrome Web Store yet, you can load it directly in Chrome in about a minute:
+
+1. Clone or download this repo:
+   ```bash
+   git clone [https://github.com/Vaddi Vardhan/MailShield.git](https://github.com/YOUR-USERNAME/MailShield.git)
